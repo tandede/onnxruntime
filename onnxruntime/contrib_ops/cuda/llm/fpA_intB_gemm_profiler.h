@@ -52,6 +52,10 @@ constexpr const char* kEnvProfileM = "ORT_FPA_INTB_PROFILE_M";
 // M values are handled by lazy single-bucket profiling.
 constexpr int kDefaultProfileMaxM = 2048;
 
+// The dedicated fpA/intB CUDA GEMV kernel is only a candidate below this M. At and above this
+// boundary, the profiler considers CUTLASS GEMM tactics only.
+constexpr int kFpAIntBGemvMaxMExclusive = 16;
+
 class WeightOnlyGroupwiseQuantGemmPluginProfiler
     : public GemmPluginProfiler<onnxruntime::llm::cutlass_extensions::CutlassGemmConfig, WeightOnlyGemmRunnerPtr,
                                 GemmIdCore, GemmIdCoreHash> {
